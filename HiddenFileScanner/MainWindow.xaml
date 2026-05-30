@@ -1,0 +1,126 @@
+<Window x:Class="HiddenFileScanner.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Hidden File Scanner" Height="600" Width="1000"
+        Background="#1E1E2E">
+
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#313244"/>
+            <Setter Property="Foreground" Value="#CDD6F4"/>
+            <Setter Property="BorderBrush" Value="#45475A"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="1" CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#45475A"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="#313244"/>
+            <Setter Property="Foreground" Value="#CDD6F4"/>
+            <Setter Property="BorderBrush" Value="#45475A"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="CaretBrush" Value="#CDD6F4"/>
+        </Style>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#CDD6F4"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Folder picker -->
+        <TextBlock Grid.Row="0" Text="Hidden File Scanner" FontSize="18" FontWeight="Bold"
+                   Foreground="#CBA6F7" Margin="0,0,0,12"/>
+
+        <Grid Grid.Row="1" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="TxtFolder" Grid.Column="0" IsReadOnly="True"
+                     VerticalContentAlignment="Center" Height="32"
+                     Text="Choisissez un dossier..."/>
+            <Button Grid.Column="1" Content="Parcourir" Margin="8,0,0,0"
+                    Height="32" Click="BtnBrowse_Click"/>
+            <Button Grid.Column="2" Content="Scanner" Margin="8,0,0,0"
+                    Height="32" Click="BtnScan_Click" x:Name="BtnScan"
+                    Background="#313244" Foreground="#A6E3A1" BorderBrush="#A6E3A1"/>
+        </Grid>
+
+        <!-- Filters -->
+        <Grid Grid.Row="2" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="Filtrer par extension :" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <TextBox Grid.Column="1" x:Name="TxtFilter" Height="30"
+                     ToolTip="Ex: .jpg .mp4 .png (séparés par des espaces)"
+                     TextChanged="TxtFilter_TextChanged"/>
+            <TextBlock Grid.Column="2" x:Name="LblCount" VerticalAlignment="Center"
+                       Margin="16,0,0,0" Foreground="#6C7086"/>
+        </Grid>
+
+        <!-- Results -->
+        <ListView x:Name="LvResults" Grid.Row="3"
+                  Background="#181825" BorderBrush="#45475A" BorderThickness="1"
+                  Foreground="#CDD6F4" VirtualizingPanel.IsVirtualizing="True">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Nom" Width="250" DisplayMemberBinding="{Binding Name}"/>
+                    <GridViewColumn Header="Extension" Width="80" DisplayMemberBinding="{Binding Extension}"/>
+                    <GridViewColumn Header="Taille" Width="90" DisplayMemberBinding="{Binding SizeDisplay}"/>
+                    <GridViewColumn Header="Attributs" Width="120" DisplayMemberBinding="{Binding Attributes}"/>
+                    <GridViewColumn Header="Chemin complet" Width="420" DisplayMemberBinding="{Binding FullPath}"/>
+                </GridView>
+            </ListView.View>
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="Foreground" Value="#CDD6F4"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#313244"/>
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="#45475A"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </ListView.ItemContainerStyle>
+        </ListView>
+
+        <!-- Status bar -->
+        <TextBlock x:Name="LblStatus" Grid.Row="4" Margin="0,8,0,0"
+                   Foreground="#6C7086" FontSize="11"/>
+    </Grid>
+</Window>
